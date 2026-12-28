@@ -186,6 +186,8 @@ final class UpdateChecker: ObservableObject {
     /// Checks at most once per `checkInterval`, regardless of how often this is called — safe to
     /// call on every launch and from a repeating timer.
     func checkForUpdatesIfDue() async {
+        // Local fork: no automatic network checks. Manual "Check for Updates…" still works.
+        return
         if Self.isCheckDue(lastChecked: lastCheckedAt,
                            now: Date(),
                            interval: Self.checkInterval,

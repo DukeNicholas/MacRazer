@@ -46,6 +46,8 @@ final class SideKeysTests: XCTestCase {
             // 07:27, 07:2d and 07:2e. No report from the dongle yet; the side buttons check
             // will show it.
             "Razer Naga V2 HyperSpeed": "device test, Bluetooth, before 0.14.0, 2026-12",
+            // Local fork row, not yet confirmed by a device test on the actual mouse.
+            "Razer Naga Chroma": "local fork, wired RZ01-0161, unverified, 2026-12-28",
         ]
         XCTAssertEqual(Set(SideKeys.models.map(\.name)), Set(sources.keys))
     }

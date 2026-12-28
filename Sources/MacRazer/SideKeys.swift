@@ -55,6 +55,12 @@ enum SideKeys {
         SideKeyModel(name: "Razer Naga V2 HyperSpeed",
                      links: [0x00B4: Razer.vendorId, 0x00B5: BLEProtocol.vendorId],
                      keys: numberRow, unverified: [0x00B4]),
+        // Local fork addition (2026-12-28): wired Naga Chroma RZ01-0161, PID 0x0053.
+        // Its thumb grid types the number row when the underside switch is in 123 mode.
+        // Unverified until a device test on the actual mouse confirms all twelve keys.
+        SideKeyModel(name: "Razer Naga Chroma",
+                     links: [0x0053: Razer.vendorId],
+                     keys: numberRow, unverified: [0x0053]),
     ]
 
     /// The keys 1 to 9, 0, minus and equals, as side buttons 1 to 12. Note that 5 and 6 are
