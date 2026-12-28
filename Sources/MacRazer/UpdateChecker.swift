@@ -187,17 +187,6 @@ final class UpdateChecker: ObservableObject {
     /// call on every launch and from a repeating timer.
     func checkForUpdatesIfDue() async {
         // Local fork: no automatic network checks. Manual "Check for Updates…" still works.
-        return
-        if Self.isCheckDue(lastChecked: lastCheckedAt,
-                           now: Date(),
-                           interval: Self.checkInterval,
-                           notesMissingForNewVersion: notesWorthFetching) {
-            await checkForUpdatesNow()
-            return
-        }
-        // Within the throttle window, surface what the last successful check already found.
-        // Otherwise a relaunch forgets a known update until the next check.
-        restoreLastFound()
     }
 
     /// A fresh version with no notes, and no check made for it yet.
