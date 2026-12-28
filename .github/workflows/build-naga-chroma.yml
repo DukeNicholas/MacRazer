@@ -1,0 +1,31 @@
+name: Build Naga Chroma fork
+
+on:
+  push:
+    branches: [naga-chroma-rz01-0161]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Run tests
+        run: swift test
+      - name: Build app bundle
+        run: ./Scripts/build-app.sh
+      - name: Package app
+        run: ditto -c -k --keepParent MacRazer.app MacRazer-naga-chroma.zip && shasum -a 256 MacRazer-naga-chroma.zip
+      - name: Publish build as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete naga-chroma-build --yes --cleanup-tag || true
+          gh release create naga-chroma-build MacRazer-naga-chroma.zip --title "MacRazer Naga Chroma fork build" --notes "Fork build with Razer Naga Chroma RZ01-0161 side-key support. No Worker endpoint, no telemetry, automatic update checks disabled." --target "$GITHUB_SHA"
