@@ -344,7 +344,11 @@ final class SideKeyTimingTests: XCTestCase {
 
     /// Typing on a keyboard that shares the dongle first can't crowd out the side buttons.
     func testTheRowsKeysAlwaysGetAPlace() {
-        let typed = (0..<40).map { i in press(0x04 + (i % 26) + (i >= 26 ? 0x2F - 0x04 : 0), at: Double(i) * 200) }
+        var typed: [([SideKeyEdge], [SideKeyTapEvent])] = []
+        for i in 0..<40 {
+            let usage: Int = i < 26 ? 0x04 + i : 0x2F + (i - 26)
+            typed.append(press(usage, at: Double(i) * 200))
+        }
         let side = SideKeys.numberRow.enumerated().map { i, key in press(key.usage, at: 10_000 + Double(i) * 200) }
         let data = run(typed + side)
         XCTAssertEqual(data.keys.count, 12)
@@ -538,13 +542,17 @@ final class SideKeyTimingTests: XCTestCase {
 
     /// An unverified link's list by usage stays at 32, the row's keys first.
     func testAListByUsageStaysAtTheCapWithTheRowsKeys() {
-        let typed = (0..<40).map { i in press(0x04 + (i % 26) + (i >= 26 ? 0x2F - 0x04 : 0), at: Double(i) * 200) }
+        var typed: [([SideKeyEdge], [SideKeyTapEvent])] = []
+        for i in 0..<40 {
+            let usage: Int = i < 26 ? 0x04 + i : 0x2F + (i - 26)
+            typed.append(press(usage, at: Double(i) * 200))
+        }
         let side = SideKeys.numberRow.enumerated().map { i, key in press(key.usage, at: 10_000 + Double(i) * 200) }
         let data = run(typed + side, pid: 0x00B4)
         XCTAssertEqual(data.keys.count, SideKeyTiming.maxKeys)
         XCTAssertEqual(data.keys.filter { $0.index != nil }.count, 12)
-        XCTAssertEqual(data.keys.map(\.usage), data.keys.map(\.usage).sorted())
-        XCTAssertEqual(data.keys.map(\.order), Array(1...SideKeyTiming.maxKeys))
+        XCTAssertEqual(data.keys.map { $0.usage }, data.keys.map { $0.usage }.sorted())
+        XCTAssertEqual(data.keys.map { $0.order }, Array(1...SideKeyTiming.maxKeys))
     }
 
     /// The public summary of a list by usage names no keys, not even as "07:00".
