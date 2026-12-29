@@ -15,6 +15,31 @@ Razer mice that use the same HID protocol family, but those are untested, so tre
 
 > Unofficial. Not affiliated with, authorized by, or endorsed by Razer Inc. See [NOTICE.md](NOTICE.md).
 
+## Fork: Razer Naga Chroma (RZ01-0161) support
+
+This fork (branch `naga-chroma-rz01-0161`) adds support for the **Razer Naga Chroma
+RZ01-0161**, which Razer's Synapse for Mac does not list. Verified on real hardware
+(Apple silicon, macOS 26):
+
+- **All 12 side keys** are listed and remappable (shortcuts, mouse actions, media
+  keys, custom shortcut recording). Side key 1 was detected and remapped to Copy
+  successfully.
+- **DPI and polling rate** adjustment works (shown at 4500 DPI / 500 Hz).
+- Automatic update checks are disabled and the fork build sends no telemetry.
+
+### Known issues
+
+- **Lighting control is not adapted for the Naga Chroma RZ01-0161.** The built-in
+  lighting test (dim / turn red) did not take effect; the mouse keeps its default
+  lighting. If you use this fork and need lighting control, please open an issue —
+  demand will decide whether the lighting protocol gets reverse-engineered.
+- **The fork build is unsigned (ad-hoc).** On first launch macOS Gatekeeper will
+  block it; allow it via System Settings → Privacy & Security → "Open Anyway", or
+  right-click the app → Open. Accessibility and Input Monitoring permissions must
+  also be granted for side-key remapping.
+- Recording a custom shortcut of ⇧⌘3 (full-screen screenshot) does not register,
+  because macOS intercepts it; use the preset screenshot action instead.
+
 <p>
   <img width="380" alt="MacRazer popover: battery, DPI stages, polling rate, lighting, buttons and profiles" src=".github/screenshots/popover.png" />
   <img width="372" alt="Battery Usage: discharge curve, rate, time left and past charges" src=".github/screenshots/battery-usage.png" />
