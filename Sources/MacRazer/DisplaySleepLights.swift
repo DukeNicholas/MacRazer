@@ -59,6 +59,9 @@ struct DisplaySleepLights {
     enum Outcome: Equatable { case nothing, dimmed, restored, failed }
 
     var store = DimmedLightsStore()
+
+    init(store: DimmedLightsStore = DimmedLightsStore()) { self.store = store }
+
     /// The display is asleep and the setting is on.
     private(set) var wantsDark = false
     /// The mouse the dim was tried on during this display sleep. Tried once each: one that
